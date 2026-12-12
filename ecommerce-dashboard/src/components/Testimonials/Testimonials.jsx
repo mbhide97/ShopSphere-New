@@ -77,7 +77,7 @@ function Testimonials() {
   const reviews = [
     {
       id: 1,
-      name: "Rahul Sharma",
+      name: "Riya Sharma",
       image: "/users/user1.jpg",
       review:
         "Excellent quality products and super fast delivery. I will definitely shop again.",

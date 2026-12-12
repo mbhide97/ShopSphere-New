@@ -17,9 +17,25 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
 
+    // Google users do not need a local password
     password: {
       type: String,
-      required: true,
+      required: false,
+      default: null,
+    },
+
+    // Google account ID
+    googleId: {
+      type: String,
+      sparse: true,
+      unique: true,
+    },
+
+    // Authentication method
+    authProvider: {
+      type: String,
+      enum: ["local", "google", "both"],
+      default: "local",
     },
 
     role: {

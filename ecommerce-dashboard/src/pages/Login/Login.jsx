@@ -454,13 +454,18 @@
 // export default Login;
 
 
+
+
+
+
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { GoogleLogin } from "@react-oauth/google";
 
 import {
   FaEye,
   FaEyeSlash,
-  FaGoogle,
   FaGithub,
   FaEnvelope,
   FaLock,
@@ -481,6 +486,23 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const saveLogin = (data) => {
+    const token = data?.token;
+    const user = data?.user;
+
+    if (!token) {
+      throw new Error("Authentication token not received.");
+    }
+
+    localStorage.setItem("token", token);
+
+    if (user) {
+      localStorage.setItem("user", JSON.stringify(user));
+    }
+
+    navigate("/");
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
@@ -498,36 +520,44 @@ function Login() {
         password,
       });
 
-      const token = response.data?.token;
-      const user = response.data?.user;
+      saveLogin(response.data);
 
-      if (!token) {
-        setError("Login failed. Authentication token not received.");
-        return;
-      }
-
-      localStorage.setItem("token", token);
-
-      if (user) {
-        localStorage.setItem("user", JSON.stringify(user));
-      } else {
-        localStorage.setItem(
-          "user",
-          JSON.stringify({ email: email.trim() })
-        );
-      }
-
-      // Remember Me is currently a UI preference only.
-      // Authentication remains stored in localStorage.
       console.log("Remember Me:", rememberMe);
-
-      navigate("/");
     } catch (error) {
       console.error("Login Error:", error);
 
       setError(
         error.response?.data?.message ||
+        error.message ||
         "Invalid email or password"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    setError("");
+
+    try {
+      if (!credentialResponse?.credential) {
+        throw new Error("Google authentication token not received.");
+      }
+
+      setLoading(true);
+
+      const response = await API.post("/auth/google", {
+        credential: credentialResponse.credential,
+      });
+
+      saveLogin(response.data);
+    } catch (error) {
+      console.error("Google Login Error:", error);
+
+      setError(
+        error.response?.data?.message ||
+        error.message ||
+        "Google login failed. Please try again."
       );
     } finally {
       setLoading(false);
@@ -537,8 +567,6 @@ function Login() {
   return (
     <section className="login-page">
       <div className="login-card">
-
-        {/* LEFT PANEL */}
 
         <div className="login-left">
           <div className="login-brand">
@@ -576,8 +604,6 @@ function Login() {
           </div>
         </div>
 
-        {/* RIGHT PANEL */}
-
         <div className="login-right">
 
           <div className="login-heading">
@@ -593,8 +619,6 @@ function Login() {
           </div>
 
           <form onSubmit={handleLogin}>
-
-            {/* EMAIL */}
 
             <label className="login-label">
               Email Address
@@ -612,8 +636,6 @@ function Login() {
                 required
               />
             </div>
-
-            {/* PASSWORD */}
 
             <label className="login-label">
               Password
@@ -641,15 +663,11 @@ function Login() {
               </button>
             </div>
 
-            {/* ERROR */}
-
             {error && (
               <p className="error" role="alert">
                 {error}
               </p>
             )}
-
-            {/* OPTIONS */}
 
             <div className="login-options">
               <label className="remember-label">
@@ -666,8 +684,6 @@ function Login() {
               </Link>
             </div>
 
-            {/* LOGIN BUTTON */}
-
             <button
               type="submit"
               className="login-btn"
@@ -678,27 +694,26 @@ function Login() {
             </button>
           </form>
 
-          {/* DIVIDER */}
-
           <div className="divider">
             <span></span>
             <p>OR CONTINUE WITH</p>
             <span></span>
           </div>
 
-          {/* SOCIAL BUTTONS */}
-
           <div className="social-login">
-            <button
-              type="button"
-              className="google-btn"
-              onClick={() =>
-                setError("Google login is not configured yet.")
-              }
-            >
-              <FaGoogle />
-              Google
-            </button>
+
+            <div className="google-btn">
+              <GoogleLogin
+                onSuccess={handleGoogleSuccess}
+                onError={() => setError("Google login failed. Please try again.")}
+                useOneTap={false}
+                theme="outline"
+                size="large"
+                text="signin_with"
+                shape="rectangular"
+                width="250"
+              />
+            </div>
 
             <button
               type="button"
@@ -710,9 +725,8 @@ function Login() {
               <FaGithub />
               GitHub
             </button>
-          </div>
 
-          {/* SIGNUP */}
+          </div>
 
           <p className="signup-text">
             Don't have an account?

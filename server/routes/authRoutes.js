@@ -1,11 +1,11 @@
  
-
 const express = require("express");
 const router = express.Router();
 
 const {
   registerUser,
   loginUser,
+  googleLogin,
   adminLogin,
   forgotPassword,
   verifyOTP,
@@ -18,8 +18,11 @@ const protect = require("../middleware/authMiddleware");
 // Customer Registration
 router.post("/register", registerUser);
 
-// Customer Login
+// Customer Email/Password Login
 router.post("/login", loginUser);
+
+// Customer Google Login
+router.post("/google", googleLogin);
 
 // Admin Login
 router.post("/admin-login", adminLogin);

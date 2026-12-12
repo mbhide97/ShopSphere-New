@@ -512,9 +512,12 @@
 // }
 
 // export default Signup;
+ 
+
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { GoogleLogin } from "@react-oauth/google";
 
 import {
   FaUser,
@@ -552,6 +555,49 @@ function Signup() {
     });
   };
 
+  const saveLogin = (data) => {
+    if (!data?.token) {
+      throw new Error("Authentication token not received.");
+    }
+
+    localStorage.setItem("token", data.token);
+
+    if (data.user) {
+      localStorage.setItem("user", JSON.stringify(data.user));
+    }
+
+    navigate("/");
+  };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    setError("");
+
+    if (!credentialResponse?.credential) {
+      setError("Google authentication token not received.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await API.post("/auth/google", {
+        credential: credentialResponse.credential,
+      });
+
+      saveLogin(response.data);
+    } catch (err) {
+      console.error("Google Signup Error:", err);
+
+      setError(
+        err.response?.data?.message ||
+        err.message ||
+        "Google signup failed. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -587,8 +633,6 @@ function Signup() {
         email: email.trim().toLowerCase(),
         password,
       });
-
-      console.log("Signup Response:", response.data);
 
       if (response.data.success) {
         alert("Registration Successful!");
@@ -636,7 +680,6 @@ function Signup() {
           <form onSubmit={handleSubmit}>
             <div className="input-box">
               <FaUser />
-
               <input
                 type="text"
                 name="name"
@@ -649,7 +692,6 @@ function Signup() {
 
             <div className="input-box">
               <FaEnvelope />
-
               <input
                 type="email"
                 name="email"
@@ -662,7 +704,6 @@ function Signup() {
 
             <div className="input-box">
               <FaPhone />
-
               <input
                 type="tel"
                 name="phone"
@@ -675,7 +716,6 @@ function Signup() {
 
             <div className="input-box">
               <FaLock />
-
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
@@ -697,7 +737,6 @@ function Signup() {
 
             <div className="input-box">
               <FaLock />
-
               <input
                 type={showConfirmPassword ? "text" : "password"}
                 name="confirmPassword"
@@ -737,6 +776,27 @@ function Signup() {
               {loading ? "Creating Account..." : "Create Account"}
             </button>
           </form>
+
+          <div className="divider">
+            <span></span>
+            <p>OR SIGN UP WITH</p>
+            <span></span>
+          </div>
+
+          <div className="social-login">
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={() =>
+                setError("Google signup failed. Please try again.")
+              }
+              useOneTap={false}
+              theme="outline"
+              size="large"
+              text="signup_with"
+              shape="rectangular"
+              width="250"
+            />
+          </div>
 
           <p className="login-link">
             Already have an account?

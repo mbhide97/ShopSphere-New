@@ -4,6 +4,9 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const nodemailer = require("nodemailer");
+const { OAuth2Client } = require("google-auth-library");
+
+const googleClient = new OAuth2Client();
 
 // Escape special regex characters
 const escapeRegex = (value) => {
@@ -68,6 +71,7 @@ const registerUser = async (req, res) => {
       name: name.trim(),
       email: normalizedEmail,
       password: hashedPassword,
+      authProvider: "local",
       role: "customer",
     });
 
@@ -119,19 +123,26 @@ const loginUser = async (req, res) => {
       });
     }
 
+    if (user.role === "admin") {
+      return res.status(403).json({
+        success: false,
+        message: "Please use Admin Login",
+      });
+    }
+
+    if (!user.password) {
+      return res.status(400).json({
+        success: false,
+        message: "Please use Google Login for this account",
+      });
+    }
+
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
       return res.status(400).json({
         success: false,
         message: "Invalid Password",
-      });
-    }
-
-    if (user.role === "admin") {
-      return res.status(403).json({
-        success: false,
-        message: "Please use Admin Login",
       });
     }
 
@@ -158,6 +169,122 @@ const loginUser = async (req, res) => {
   }
 };
 
+// ================= GOOGLE CUSTOMER LOGIN =================
+const googleLogin = async (req, res) => {
+  try {
+    const { credential } = req.body;
+
+    if (!credential) {
+      return res.status(400).json({
+        success: false,
+        message: "Google credential is required",
+      });
+    }
+
+    const googleClientId = process.env.GOOGLE_CLIENT_ID;
+
+    if (!googleClientId) {
+      return res.status(500).json({
+        success: false,
+        message: "Google Login is not configured on the server",
+      });
+    }
+
+    // Verify Google ID token on backend
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: googleClientId,
+    });
+
+    const payload = ticket.getPayload();
+
+    if (
+      !payload ||
+      !payload.sub ||
+      !payload.email ||
+      payload.email_verified !== true
+    ) {
+      return res.status(401).json({
+        success: false,
+        message: "Google email verification failed",
+      });
+    }
+
+    const email = payload.email.trim().toLowerCase();
+    const googleId = payload.sub;
+
+    // Find existing Google account
+    let user = await User.findOne({ googleId });
+
+    if (!user) {
+      // Find account using verified Google email
+      user = await User.findOne({ email });
+
+      if (user) {
+        // Admin accounts must use Admin Login
+        if (user.role === "admin") {
+          return res.status(403).json({
+            success: false,
+            message: "Please use Admin Login",
+          });
+        }
+
+        // Do not link another Google account
+        if (user.googleId && user.googleId !== googleId) {
+          return res.status(409).json({
+            success: false,
+            message: "This email is linked to another Google account",
+          });
+        }
+
+        // Link verified Google account to existing customer
+        user.googleId = googleId;
+        user.authProvider = user.password ? "both" : "google";
+
+        await user.save();
+      } else {
+        // Create new Google customer
+        user = await User.create({
+          name: payload.name || email.split("@")[0],
+          email,
+          googleId,
+          authProvider: "google",
+          role: "customer",
+        });
+      }
+    }
+
+    // Never allow admin through Google Login
+    if (user.role !== "customer") {
+      return res.status(403).json({
+        success: false,
+        message: "Please use Admin Login",
+      });
+    }
+
+    const token = generateToken(user);
+
+    return res.status(200).json({
+      success: true,
+      message: "Google login successful",
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    console.error("Google Login Error:", error);
+
+    return res.status(401).json({
+      success: false,
+      message: "Google authentication failed",
+    });
+  }
+};
+
 // ================= ADMIN LOGIN =================
 const adminLogin = async (req, res) => {
   try {
@@ -180,6 +307,13 @@ const adminLogin = async (req, res) => {
     });
 
     if (!admin || admin.role !== "admin") {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid admin credentials",
+      });
+    }
+
+    if (!admin.password) {
       return res.status(401).json({
         success: false,
         message: "Invalid admin credentials",
@@ -264,7 +398,6 @@ const forgotPassword = async (req, res) => {
 
     const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
 
-    // Save OTP without changing or validating password.
     await User.updateOne(
       { _id: user._id },
       {
@@ -378,7 +511,6 @@ const verifyOTP = async (req, res) => {
 
     const resetTokenExpiresAt = new Date(Date.now() + 10 * 60 * 1000);
 
-    // Atomically consume OTP and create reset token.
     const updateResult = await User.updateOne(
       {
         _id: user._id,
@@ -478,7 +610,6 @@ const resetPassword = async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(newPassword, 10);
 
-    // Atomically update password and consume reset token.
     const updateResult = await User.updateOne(
       {
         _id: user._id,
@@ -488,6 +619,7 @@ const resetPassword = async (req, res) => {
       {
         $set: {
           password: hashedPassword,
+          authProvider: user.googleId ? "both" : "local",
         },
         $unset: {
           resetTokenHash: 1,
@@ -548,6 +680,7 @@ const getProfile = async (req, res) => {
 module.exports = {
   registerUser,
   loginUser,
+  googleLogin,
   adminLogin,
   forgotPassword,
   verifyOTP,
