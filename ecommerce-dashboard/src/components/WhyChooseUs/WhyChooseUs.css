@@ -1,0 +1,309 @@
+
+/* =====================================================
+   AURORA NOIR — WHY CHOOSE US
+===================================================== */
+
+.why-section {
+  --why-bg: #F4F6FC;
+  --why-card: #FFFFFF;
+  --why-title: #172033;
+  --why-text: #68748C;
+  --why-primary: #7047E8;
+  --why-cyan: #0891B2;
+  --why-border: rgba(112, 71, 232, 0.13);
+
+  width: 100%;
+  padding: 95px 20px;
+  background: var(--why-bg);
+  transition: background 0.35s ease;
+}
+
+body.dark .why-section {
+  --why-bg: #0B1020;
+  --why-card: #151E33;
+  --why-title: #F4F6FF;
+  --why-text: #94A3B8;
+  --why-primary: #8B5CF6;
+  --why-cyan: #22D3EE;
+  --why-border: rgba(139, 92, 246, 0.2);
+}
+
+.why-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* =====================================================
+   SECTION HEADER
+===================================================== */
+
+.why-header {
+  max-width: 750px;
+  margin: 0 auto 52px;
+  text-align: center;
+}
+
+.why-header > span {
+  display: inline-block;
+  margin-bottom: 13px;
+
+  color: var(--why-primary);
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.why-header h2 {
+  margin: 0;
+  color: var(--why-title);
+
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(29px, 3vw, 39px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+
+  transition: color 0.35s ease;
+}
+
+.why-header p {
+  max-width: 650px;
+  margin: 16px auto 0;
+
+  color: var(--why-text);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   FEATURE GRID
+===================================================== */
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* =====================================================
+   FEATURE CARD
+===================================================== */
+
+.why-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 37px 25px;
+
+  background: var(--why-card);
+  border: 1px solid var(--why-border);
+  border-radius: 20px;
+
+  text-align: center;
+
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.055);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease,
+    background 0.35s ease;
+}
+
+body.dark .why-card {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.23);
+}
+
+.why-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(139, 92, 246, 0.5);
+
+  box-shadow:
+    0 20px 42px rgba(112, 71, 232, 0.13),
+    0 0 22px rgba(34, 211, 238, 0.06);
+}
+
+/* =====================================================
+   DECORATIVE CARD GLOW
+===================================================== */
+
+.why-card::before {
+  content: "";
+  position: absolute;
+  top: -65px;
+  right: -65px;
+
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.13),
+    transparent 70%
+  );
+
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.why-card:hover::before {
+  opacity: 1;
+}
+
+/* =====================================================
+   FEATURE ICON
+===================================================== */
+
+.why-icon {
+  position: relative;
+  width: 72px;
+  height: 72px;
+
+  margin: 0 auto 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(139, 92, 246, 0.17);
+  border-radius: 21px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.13),
+    rgba(34, 211, 238, 0.13)
+  );
+
+  color: var(--why-primary);
+  font-size: 28px;
+
+  box-shadow:
+    0 7px 18px rgba(112, 71, 232, 0.08);
+
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.why-card:hover .why-icon {
+  transform: translateY(-4px) rotate(-5deg);
+
+  background: linear-gradient(
+    135deg,
+    #8B5CF6,
+    #7047E8 55%,
+    #0891B2
+  );
+
+  color: #FFFFFF;
+
+  box-shadow:
+    0 10px 25px rgba(112, 71, 232, 0.27),
+    0 0 15px rgba(34, 211, 238, 0.12);
+}
+
+/* =====================================================
+   FEATURE TITLE
+===================================================== */
+
+.why-card h3 {
+  margin: 0 0 12px;
+
+  color: var(--why-title);
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+
+  transition: color 0.35s ease;
+}
+
+/* =====================================================
+   FEATURE DESCRIPTION
+===================================================== */
+
+.why-card p {
+  margin: 0;
+
+  color: var(--why-text);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+  .why-section {
+    padding: 75px 20px;
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 576px) {
+  .why-section {
+    padding: 58px 15px;
+  }
+
+  .why-header {
+    margin-bottom: 35px;
+  }
+
+  .why-header h2 {
+    font-size: 28px;
+  }
+
+  .why-header p {
+    font-size: 13px;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .why-card {
+    padding: 31px 22px;
+    border-radius: 17px;
+  }
+
+  .why-icon {
+    width: 66px;
+    height: 66px;
+    border-radius: 19px;
+    font-size: 25px;
+  }
+
+  .why-card h3 {
+    font-size: 17px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .why-card,
+  .why-icon,
+  .why-card::before {
+    transition: none;
+  }
+}

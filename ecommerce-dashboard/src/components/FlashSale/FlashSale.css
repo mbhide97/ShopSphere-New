@@ -1,0 +1,452 @@
+ 
+/* =====================================================
+   AURORA NOIR — FLASH SALE
+===================================================== */
+
+.flash-sale {
+  --sale-bg: #F4F6FC;
+  --sale-card: #FFFFFF;
+  --sale-title: #172033;
+  --sale-text: #68748C;
+  --sale-border: rgba(112, 71, 232, 0.14);
+  --sale-primary: #7047E8;
+  --sale-cyan: #0891B2;
+  --sale-image-bg: #EEF1F8;
+
+  width: 100%;
+  padding: 95px 20px;
+  background: var(--sale-bg);
+  transition: background 0.35s ease;
+}
+
+body.dark .flash-sale {
+  --sale-bg: #0B1020;
+  --sale-card: #151E33;
+  --sale-title: #F4F6FF;
+  --sale-text: #94A3B8;
+  --sale-border: rgba(139, 92, 246, 0.2);
+  --sale-primary: #8B5CF6;
+  --sale-cyan: #22D3EE;
+  --sale-image-bg: #10182B;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.sale-header {
+  max-width: 1240px;
+  margin: 0 auto 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sale-header h2 {
+  margin: 0;
+  color: var(--sale-title);
+
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1px;
+
+  transition: color 0.35s ease;
+}
+
+/* =====================================================
+   COUNTDOWN
+===================================================== */
+
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  color: var(--sale-primary);
+  font-family: "Manrope", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.countdown span {
+  position: relative;
+
+  min-width: 65px;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding-bottom: 12px;
+  border-radius: 13px;
+
+  background: linear-gradient(
+    145deg,
+    #8B5CF6,
+    #7047E8 55%,
+    #0891B2
+  );
+
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+  box-shadow:
+    0 8px 22px rgba(112, 71, 232, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.countdown span:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 12px 27px rgba(139, 92, 246, 0.35),
+    0 0 15px rgba(34, 211, 238, 0.13);
+}
+
+.countdown span::after {
+  position: absolute;
+  bottom: 7px;
+
+  color: rgba(255, 255, 255, 0.9);
+
+  font-family: "Inter", sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.countdown span:nth-child(1)::after {
+  content: "DAYS";
+}
+
+.countdown span:nth-child(2)::after {
+  content: "HOURS";
+}
+
+.countdown span:nth-child(3)::after {
+  content: "MIN";
+}
+
+.countdown span:nth-child(4)::after {
+  content: "SEC";
+}
+
+/* =====================================================
+   SALE GRID
+===================================================== */
+
+.sale-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* =====================================================
+   SALE CARD
+===================================================== */
+
+.sale-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+
+  padding-bottom: 21px;
+
+  background: var(--sale-card);
+  border: 1px solid var(--sale-border);
+  border-radius: 20px;
+
+  text-align: center;
+
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.06);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease,
+    background 0.35s ease;
+}
+
+body.dark .sale-card {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.sale-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(139, 92, 246, 0.55);
+
+  box-shadow:
+    0 20px 42px rgba(112, 71, 232, 0.14),
+    0 0 20px rgba(34, 211, 238, 0.06);
+}
+
+/* =====================================================
+   SALE BADGE
+===================================================== */
+
+.sale-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 3;
+
+  padding: 8px 13px;
+  border-radius: 9px;
+
+  background: linear-gradient(
+    120deg,
+    #8B5CF6,
+    #7047E8 55%,
+    #0891B2
+  );
+
+  color: #FFFFFF;
+
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+
+  box-shadow: 0 5px 16px rgba(112, 71, 232, 0.28);
+}
+
+/* =====================================================
+   SALE IMAGE
+===================================================== */
+
+.sale-image {
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background: var(--sale-image-bg);
+  transition: background 0.35s ease;
+}
+
+.sale-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sale-card:hover .sale-image img {
+  transform: scale(1.09);
+}
+
+/* =====================================================
+   PRODUCT NAME
+===================================================== */
+
+.sale-card h3 {
+  margin: 20px 15px 12px;
+
+  color: var(--sale-title);
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.5;
+
+  transition: color 0.35s ease;
+}
+
+/* =====================================================
+   PRICE
+===================================================== */
+
+.sale-card .price {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+
+  margin-bottom: 19px;
+}
+
+.sale-card .new-price {
+  color: var(--sale-primary);
+  font-family: "Manrope", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.sale-card .old-price {
+  color: var(--sale-text);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  text-decoration: line-through;
+}
+
+/* =====================================================
+   SALE BUTTON
+===================================================== */
+
+.sale-card button {
+  width: calc(100% - 40px);
+  min-height: 46px;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  background: linear-gradient(
+    115deg,
+    #8B5CF6,
+    #7047E8 55%,
+    #0891B2
+  );
+
+  color: #FFFFFF;
+
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 18px rgba(112, 71, 232, 0.2);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+}
+
+.sale-card button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+
+  box-shadow:
+    0 10px 24px rgba(139, 92, 246, 0.32),
+    0 0 15px rgba(34, 211, 238, 0.12);
+}
+
+.sale-card button:focus-visible {
+  outline: 3px solid var(--sale-cyan);
+  outline-offset: 3px;
+}
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+.sale-loading {
+  padding: 40px;
+  text-align: center;
+  color: var(--sale-text);
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+  .flash-sale {
+    padding: 75px 20px;
+  }
+
+  .sale-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .sale-image {
+    height: 280px;
+  }
+
+  .countdown span {
+    min-width: 57px;
+    height: 64px;
+    font-size: 22px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 576px) {
+  .flash-sale {
+    padding: 58px 15px;
+  }
+
+  .sale-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .sale-header h2 {
+    font-size: 27px;
+  }
+
+  .countdown {
+    width: 100%;
+    justify-content: center;
+    gap: 6px;
+    font-size: 16px;
+  }
+
+  .countdown span {
+    min-width: 52px;
+    height: 60px;
+    border-radius: 11px;
+    font-size: 19px;
+  }
+
+  .countdown span::after {
+    bottom: 5px;
+    font-size: 7px;
+  }
+
+  .sale-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .sale-card {
+    border-radius: 17px;
+  }
+
+  .sale-image {
+    height: 290px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sale-card,
+  .sale-image img,
+  .countdown span,
+  .sale-card button {
+    transition: none;
+  }
+}

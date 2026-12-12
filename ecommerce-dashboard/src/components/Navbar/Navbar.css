@@ -1,0 +1,360 @@
+
+/* ===================================
+   AURORA NOIR — SIGNATURE NAVBAR
+=================================== */
+
+.navbar-custom {
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --nav-text: #172033;
+  --nav-muted: #68748C;
+  --nav-border: rgba(112, 71, 232, 0.13);
+  --nav-surface: #F4F6FC;
+  --nav-accent: #7047E8;
+  --nav-cyan: #0891B2;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+
+  padding: 14px 40px;
+
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+
+  box-shadow: 0 5px 25px rgba(20, 30, 60, 0.05);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark .navbar-custom {
+  --nav-bg: rgba(11, 16, 32, 0.92);
+  --nav-text: #F4F6FF;
+  --nav-muted: #94A3B8;
+  --nav-border: rgba(139, 92, 246, 0.2);
+  --nav-surface: #151E33;
+  --nav-accent: #A78BFA;
+  --nav-cyan: #22D3EE;
+
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Logo */
+
+.logo {
+  font-family: "Manrope", sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -1px;
+
+  background: linear-gradient(100deg, #8B5CF6, #22D3EE);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.04);
+}
+
+/* Search */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  width: 320px;
+  padding: 11px 18px;
+
+  background: var(--nav-surface);
+  border: 1px solid var(--nav-border);
+  border-radius: 14px;
+
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--nav-accent);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.11);
+}
+
+.search-box svg {
+  color: var(--nav-muted);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--nav-text);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: var(--nav-muted);
+}
+
+/* Navigation Links */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  position: relative;
+  color: var(--nav-text);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--nav-accent);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #8B5CF6, #22D3EE);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Cart */
+
+.cart-icon {
+  position: relative;
+  font-size: 21px;
+}
+
+.badge {
+  position: absolute;
+  top: -9px;
+  right: -11px;
+
+  min-width: 19px;
+  height: 19px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 0 4px;
+
+  background: linear-gradient(135deg, #8B5CF6, #06B6D4);
+  color: #FFFFFF;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  border: 2px solid var(--nav-bg);
+  border-radius: 50%;
+}
+
+/* Theme Button */
+
+.mode-btn {
+  width: 42px;
+  height: 42px;
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid var(--nav-border);
+  border-radius: 13px;
+
+  background: var(--nav-surface);
+  color: var(--nav-text);
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mode-btn:hover {
+  background: linear-gradient(135deg, #8B5CF6, #06B6D4);
+  border-color: transparent;
+  color: #FFFFFF;
+  transform: rotate(12deg);
+}
+
+/* Menu Icon */
+
+.menu-icon {
+  display: none;
+  font-size: 24px;
+  color: var(--nav-text);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.menu-icon:hover {
+  color: var(--nav-accent);
+}
+
+/* Admin Login */
+
+.nav-links .admin-login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 17px;
+
+  background: linear-gradient(120deg, #7047E8, #0891B2);
+  color: #FFFFFF !important;
+
+  border: none;
+  border-radius: 11px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 5px 16px rgba(112, 71, 232, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-links .admin-login-link:hover {
+  color: #FFFFFF !important;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(112, 71, 232, 0.3);
+}
+
+.nav-links .admin-login-link::after {
+  display: none;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .navbar-custom {
+    padding: 14px 24px;
+    gap: 15px;
+  }
+
+  .nav-links {
+    gap: 17px;
+  }
+
+  .search-box {
+    width: 240px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .navbar-custom {
+    padding: 13px 20px;
+  }
+
+  .search-box {
+    display: none;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+
+    width: min(300px, 82vw);
+    height: 100dvh;
+
+    box-sizing: border-box;
+
+    background: var(--nav-bg);
+    border-left: 1px solid var(--nav-border);
+
+    box-shadow: -12px 0 35px rgba(0, 0, 0, 0.12);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 90px 28px 35px;
+    gap: 28px;
+
+    overflow-y: auto;
+    transition: right 0.35s ease;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links a {
+    font-size: 15px;
+  }
+
+  .nav-links .admin-login-link {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+}
+
+/* Small Screens */
+
+@media (max-width: 400px) {
+  .navbar-custom {
+    padding: 12px 15px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-custom,
+  .logo,
+  .nav-links,
+  .nav-links a,
+  .mode-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,653 @@
+
+/* =====================================================
+   SHOPSPHERE - AURORA NOIR SIGNATURE
+   SUCCESS PAGE | DARK + LIGHT MODE
+===================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* =====================================================
+   THEME VARIABLES
+===================================================== */
+
+.success-page {
+  --success-bg: #0b1020;
+  --success-card: #151e33;
+  --success-surface: #10182b;
+
+  --success-text: #f4f6ff;
+  --success-muted: #94a3b8;
+
+  --success-border: rgba(148, 163, 184, 0.16);
+
+  --success-primary: #8b5cf6;
+  --success-secondary: #22d3ee;
+
+  --success-green: #22c55e;
+  --success-green-bg: rgba(34, 197, 94, 0.12);
+
+  --success-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+
+  min-height: 100vh;
+  padding: 60px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--success-bg);
+  color: var(--success-text);
+
+  font-family: "Inter", sans-serif;
+
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* =====================================================
+   LIGHT MODE
+===================================================== */
+
+body:not(.dark) .success-page {
+  --success-bg: #f4f6fc;
+  --success-card: #ffffff;
+  --success-surface: #f8f9ff;
+
+  --success-text: #172033;
+  --success-muted: #68748c;
+
+  --success-border: #e2e8f0;
+
+  --success-primary: #7047e8;
+  --success-secondary: #0891b2;
+
+  --success-green: #16a34a;
+  --success-green-bg: #e9f9ef;
+
+  --success-shadow: 0 20px 55px rgba(31, 41, 55, 0.09);
+}
+
+/* =====================================================
+   SUCCESS PAGE BACKGROUND
+===================================================== */
+
+.success-page {
+  position: relative;
+  overflow: hidden;
+}
+
+.success-page::before {
+  content: "";
+  position: absolute;
+
+  width: 400px;
+  height: 400px;
+
+  top: -150px;
+  left: -120px;
+
+  background: rgba(139, 92, 246, 0.13);
+
+  filter: blur(100px);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.success-page::after {
+  content: "";
+  position: absolute;
+
+  width: 350px;
+  height: 350px;
+
+  bottom: -130px;
+  right: -100px;
+
+  background: rgba(34, 211, 238, 0.1);
+
+  filter: blur(100px);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   SUCCESS CARD
+===================================================== */
+
+.success-card {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 760px;
+
+  padding: 48px;
+
+  background: var(--success-card);
+
+  border: 1px solid var(--success-border);
+  border-radius: 26px;
+
+  text-align: center;
+
+  box-shadow: var(--success-shadow);
+
+  animation: successFadeUp 0.7s ease both;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* =====================================================
+   SUCCESS ICON
+===================================================== */
+
+.success-icon {
+  width: 105px;
+  height: 105px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: var(--success-green-bg);
+  color: var(--success-green);
+
+  border: 1px solid rgba(34, 197, 94, 0.2);
+
+  font-size: 58px;
+
+  animation: successZoom 0.7s ease both;
+
+  box-shadow: 0 0 35px rgba(34, 197, 94, 0.12);
+}
+
+@keyframes successZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  70% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+.success-card h1 {
+  margin-top: 25px;
+
+  color: var(--success-text);
+
+  font-family: "Manrope", sans-serif;
+
+  font-size: 34px;
+  font-weight: 800;
+
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+}
+
+.success-card > p {
+  margin-top: 13px;
+
+  color: var(--success-muted);
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   ORDER DETAILS
+===================================================== */
+
+.order-details {
+  width: 100%;
+
+  margin-top: 35px;
+  padding: 22px 25px;
+
+  background: var(--success-surface);
+
+  border: 1px solid var(--success-border);
+  border-radius: 18px;
+
+  text-align: left;
+}
+
+/* =====================================================
+   DETAIL ROW
+===================================================== */
+
+.detail-row {
+  width: 100%;
+  min-height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 18px;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid var(--success-border);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row span {
+  color: var(--success-muted);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  text-align: left;
+}
+
+.detail-row strong {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 8px;
+
+  color: var(--success-text);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  text-align: right;
+
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* =====================================================
+   PAYMENT STATUS
+===================================================== */
+
+.detail-row strong.payment-paid {
+  color: #22c55e;
+}
+
+.detail-row strong.payment-pending {
+  color: #f59e0b;
+}
+
+/* =====================================================
+   PAYMENT MESSAGE
+===================================================== */
+
+.payment-message {
+  margin-top: 22px;
+  padding: 16px 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  background: rgba(139, 92, 246, 0.09);
+
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  border-radius: 14px;
+
+  color: var(--success-text);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  line-height: 1.6;
+}
+
+.payment-message svg {
+  flex-shrink: 0;
+
+  color: var(--success-primary);
+  font-size: 19px;
+}
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+
+.success-buttons {
+  width: 100%;
+
+  margin-top: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* =====================================================
+   COMMON BUTTON STYLE
+===================================================== */
+
+.success-buttons .shop-btn,
+.success-buttons .orders-btn {
+  width: 230px;
+  min-height: 54px;
+
+  padding: 12px 18px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  border-radius: 13px;
+
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* =====================================================
+   CONTINUE SHOPPING
+===================================================== */
+
+.success-buttons .shop-btn {
+  border: 1px solid transparent;
+
+  background: linear-gradient(
+    135deg,
+    #8b5cf6,
+    #6366f1,
+    #22d3ee
+  );
+
+  color: #ffffff;
+
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.22);
+}
+
+.success-buttons .shop-btn:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 13px 28px rgba(139, 92, 246, 0.35);
+}
+
+/* =====================================================
+   VIEW ORDERS
+===================================================== */
+
+.success-buttons .orders-btn {
+  border: 1px solid var(--success-primary);
+
+  background: transparent;
+
+  color: var(--success-primary);
+}
+
+.success-buttons .orders-btn:hover {
+  transform: translateY(-4px);
+
+  background: var(--success-primary);
+
+  border-color: var(--success-primary);
+
+  color: #ffffff;
+
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);
+}
+
+/* =====================================================
+   BUTTON ICONS
+===================================================== */
+
+.success-buttons svg {
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   THANK YOU
+===================================================== */
+
+.thank-you {
+  margin-top: 35px;
+  padding-top: 25px;
+
+  border-top: 1px solid var(--success-border);
+}
+
+.thank-you h3 {
+  margin-bottom: 10px;
+
+  color: var(--success-green);
+
+  font-family: "Manrope", sans-serif;
+
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.thank-you p {
+  color: var(--success-muted);
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   HOVER EFFECTS
+===================================================== */
+
+@media (hover: hover) {
+  .success-card:hover {
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.22);
+  }
+
+  body:not(.dark) .success-card:hover {
+    box-shadow: 0 25px 65px rgba(31, 41, 55, 0.13);
+  }
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 768px) {
+  .success-page {
+    padding: 40px 18px;
+  }
+
+  .success-card {
+    padding: 38px 28px;
+  }
+
+  .success-card h1 {
+    font-size: 29px;
+  }
+
+  .success-buttons {
+    gap: 12px;
+  }
+
+  .success-buttons .shop-btn,
+  .success-buttons .orders-btn {
+    width: 210px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 576px) {
+  .success-page {
+    min-height: 100vh;
+    padding: 25px 14px;
+  }
+
+  .success-card {
+    padding: 28px 18px;
+    border-radius: 20px;
+  }
+
+  .success-icon {
+    width: 82px;
+    height: 82px;
+    font-size: 44px;
+  }
+
+  .success-card h1 {
+    margin-top: 21px;
+    font-size: 24px;
+    letter-spacing: -0.4px;
+  }
+
+  .success-card > p {
+    font-size: 13px;
+  }
+
+  .order-details {
+    margin-top: 25px;
+    padding: 15px 16px;
+  }
+
+  .detail-row {
+    min-height: auto;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 7px;
+
+    padding: 12px 0;
+  }
+
+  .detail-row span {
+    font-size: 12px;
+  }
+
+  .detail-row strong {
+    justify-content: flex-start;
+
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .payment-message {
+    align-items: flex-start;
+    text-align: left;
+
+    padding: 14px;
+    font-size: 12px;
+  }
+
+  .success-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .success-buttons .shop-btn,
+  .success-buttons .orders-btn {
+    width: 100%;
+    max-width: 350px;
+    min-height: 51px;
+  }
+
+  .thank-you {
+    margin-top: 27px;
+    padding-top: 20px;
+  }
+
+  .thank-you h3 {
+    font-size: 21px;
+  }
+
+  .thank-you p {
+    font-size: 12px;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 360px) {
+  .success-card {
+    padding: 24px 14px;
+  }
+
+  .success-card h1 {
+    font-size: 21px;
+  }
+
+  .detail-row strong {
+    font-size: 12px;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+.success-buttons a:focus-visible {
+  outline: 3px solid var(--success-secondary);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success-card,
+  .success-icon {
+    animation: none;
+  }
+
+  .success-buttons a {
+    transition: none;
+  }
+}
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+
+@keyframes successFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

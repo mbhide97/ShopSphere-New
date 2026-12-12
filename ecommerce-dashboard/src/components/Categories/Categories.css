@@ -1,0 +1,319 @@
+
+/* =====================================================
+   AURORA NOIR — CATEGORIES SECTION
+===================================================== */
+
+.categories {
+  --category-bg: #F4F6FC;
+  --category-title: #172033;
+  --category-muted: #68748C;
+  --category-accent: #7047E8;
+  --category-cyan: #0891B2;
+  --category-card-border: rgba(112, 71, 232, 0.12);
+
+  width: 100%;
+  padding: 95px 20px;
+  background: var(--category-bg);
+  transition: background 0.35s ease;
+}
+
+body.dark .categories {
+  --category-bg: #0B1020;
+  --category-title: #F4F6FF;
+  --category-muted: #94A3B8;
+  --category-accent: #8B5CF6;
+  --category-cyan: #22D3EE;
+  --category-card-border: rgba(139, 92, 246, 0.2);
+}
+
+.categories .container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.categories .section-title {
+  position: relative;
+  margin: 0 0 52px;
+  text-align: center;
+  color: var(--category-title);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  transition: color 0.35s ease;
+}
+
+.categories .section-title::after {
+  content: "";
+  display: block;
+  width: 76px;
+  height: 4px;
+  margin: 16px auto 0;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    var(--category-accent),
+    var(--category-cyan)
+  );
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.3);
+}
+
+/* =====================================================
+   CATEGORY GRID
+===================================================== */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* =====================================================
+   CATEGORY CARD
+===================================================== */
+
+.category-card {
+  position: relative;
+  height: 345px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 22px;
+  background: #151E33;
+  border: 1px solid var(--category-card-border);
+  cursor: pointer;
+
+  box-shadow:
+    0 12px 35px rgba(15, 23, 42, 0.09),
+    0 2px 8px rgba(112, 71, 232, 0.04);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+body.dark .category-card {
+  box-shadow:
+    0 15px 38px rgba(0, 0, 0, 0.3),
+    0 0 18px rgba(139, 92, 246, 0.04);
+}
+
+.category-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(139, 92, 246, 0.55);
+
+  box-shadow:
+    0 22px 45px rgba(112, 71, 232, 0.17),
+    0 0 24px rgba(34, 211, 238, 0.08);
+}
+
+/* =====================================================
+   CATEGORY IMAGE
+===================================================== */
+
+.category-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transform: scale(1.01);
+  transition:
+    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.5s ease;
+}
+
+.category-card:hover img {
+  transform: scale(1.11);
+  filter: saturate(1.12);
+}
+
+/* =====================================================
+   CINEMATIC IMAGE OVERLAY
+===================================================== */
+
+.category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 12, 27, 0.02) 15%,
+      rgba(8, 12, 27, 0.18) 48%,
+      rgba(8, 12, 27, 0.9) 100%
+    );
+
+  transition: opacity 0.4s ease;
+}
+
+.category-card:hover::after {
+  opacity: 0.92;
+}
+
+/* =====================================================
+   CATEGORY CONTENT
+===================================================== */
+
+.category-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.category-overlay h3 {
+  margin: 0 0 17px;
+  color: #FFFFFF;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+
+  transition:
+    transform 0.4s ease,
+    letter-spacing 0.4s ease;
+}
+
+.category-card:hover .category-overlay h3 {
+  transform: translateY(-4px);
+  letter-spacing: 0;
+}
+
+/* =====================================================
+   EXPLORE BUTTON
+===================================================== */
+
+.category-overlay button {
+  min-width: 142px;
+  height: 45px;
+  padding: 0 23px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    115deg,
+    #8B5CF6,
+    #7047E8 55%,
+    #0891B2
+  );
+
+  color: #FFFFFF;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 20px rgba(112, 71, 232, 0.3);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+}
+
+.category-overlay button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+
+  box-shadow:
+    0 10px 26px rgba(139, 92, 246, 0.4),
+    0 0 16px rgba(34, 211, 238, 0.18);
+}
+
+.category-overlay button:focus-visible {
+  outline: 3px solid #22D3EE;
+  outline-offset: 4px;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+  .categories {
+    padding: 75px 20px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .category-card {
+    height: 310px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 576px) {
+  .categories {
+    padding: 58px 16px;
+  }
+
+  .categories .section-title {
+    margin-bottom: 34px;
+    font-size: 27px;
+    letter-spacing: -0.7px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .category-card {
+    height: 285px;
+    border-radius: 18px;
+  }
+
+  .category-overlay {
+    padding: 22px 18px;
+  }
+
+  .category-overlay h3 {
+    font-size: 23px;
+  }
+
+  .category-overlay button {
+    min-width: 132px;
+    height: 43px;
+    font-size: 13px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .category-card,
+  .category-card img,
+  .category-overlay h3,
+  .category-overlay button {
+    transition: none;
+  }
+}

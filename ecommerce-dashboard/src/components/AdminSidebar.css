@@ -1,0 +1,377 @@
+/* 
+.admin-sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  background: #0f172a;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.sidebar-brand {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.sidebar-brand h1 {
+  color: #ffffff;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.sidebar-brand h2 {
+  color: #94a3b8;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-links a {
+  text-decoration: none;
+  color: #cbd5e1;
+  padding: 13px 15px;
+  border-radius: 7px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.sidebar-links a:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.sidebar-links a.active {
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sidebar-logout {
+  margin-top: auto;
+  padding: 13px;
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar-logout:hover {
+  background: #b91c1c;
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    width: 190px;
+    min-width: 190px;
+    padding: 20px 12px;
+  }
+
+  .sidebar-brand h1 {
+    font-size: 21px;
+  }
+
+  .sidebar-links a {
+    font-size: 13px;
+    padding: 12px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-sidebar {
+    width: 145px;
+    min-width: 145px;
+    padding: 15px 8px;
+  }
+
+  .sidebar-brand h1 {
+    font-size: 17px;
+  }
+
+  .sidebar-brand h2 {
+    font-size: 12px;
+  }
+
+  .sidebar-links a {
+    font-size: 11px;
+    padding: 11px 7px;
+  }
+
+  .sidebar-logout {
+    font-size: 12px;
+  }
+} */
+
+
+/* =========================================
+   AURORA FUSION - ADMIN SIDEBAR
+========================================= */
+
+:root[data-admin-theme="dark"] {
+  --admin-bg: #0B1020;
+  --admin-sidebar: #10182B;
+  --admin-surface: #151E33;
+  --admin-border: rgba(148, 163, 184, 0.14);
+  --admin-text: #F4F6FF;
+  --admin-muted: #94A3B8;
+  --admin-primary: #8B5CF6;
+  --admin-secondary: #22D3EE;
+  --admin-hover: rgba(139, 92, 246, 0.13);
+  --admin-danger: #F87171;
+}
+
+:root[data-admin-theme="light"] {
+  --admin-bg: #F4F6FC;
+  --admin-sidebar: #FFFFFF;
+  --admin-surface: #FFFFFF;
+  --admin-border: #E2E8F0;
+  --admin-text: #172033;
+  --admin-muted: #68748C;
+  --admin-primary: #7047E8;
+  --admin-secondary: #0891B2;
+  --admin-hover: #F0ECFF;
+  --admin-danger: #DC2626;
+}
+
+/* SIDEBAR */
+
+.admin-sidebar {
+  width: 260px;
+  min-width: 260px;
+  min-height: 100vh;
+  padding: 26px 18px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--admin-sidebar);
+  border-right: 1px solid var(--admin-border);
+  color: var(--admin-text);
+
+  transition: background 0.3s ease, color 0.3s ease;
+  position: relative;
+  z-index: 5;
+}
+
+/* BRAND */
+
+.sidebar-brand {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.sidebar-logo {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+  color: white;
+  font-size: 22px;
+
+  background: linear-gradient(135deg, #8B5CF6, #22D3EE);
+  box-shadow: 0 8px 28px rgba(139, 92, 246, 0.25);
+}
+
+.sidebar-brand h1 {
+  color: var(--admin-text);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  margin: 0 0 7px;
+}
+
+.sidebar-brand h2 {
+  color: var(--admin-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin: 0;
+}
+
+/* SECTION LABEL */
+
+.sidebar-section-label {
+  color: var(--admin-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 0 0 13px 12px;
+}
+
+/* NAVIGATION */
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sidebar-links a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 14px 15px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  color: var(--admin-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: all 0.25s ease;
+}
+
+.sidebar-icon {
+  font-size: 17px;
+  min-width: 19px;
+}
+
+.sidebar-links a:hover {
+  color: var(--admin-text);
+  background: var(--admin-hover);
+  transform: translateX(3px);
+}
+
+.sidebar-links a.active {
+  color: #FFFFFF;
+  background: linear-gradient(110deg, #7047E8, #8B5CF6);
+  border-color: rgba(167, 139, 250, 0.35);
+  box-shadow: 0 7px 22px rgba(112, 71, 232, 0.23);
+}
+
+/* BOTTOM ACTIONS */
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.theme-toggle,
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  width: 100%;
+  padding: 13px;
+  border-radius: 11px;
+
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.theme-toggle {
+  background: var(--admin-surface);
+  color: var(--admin-text);
+  border: 1px solid var(--admin-border);
+}
+
+.theme-toggle svg {
+  color: var(--admin-secondary);
+}
+
+.theme-toggle:hover {
+  border-color: var(--admin-primary);
+  transform: translateY(-2px);
+}
+
+.sidebar-logout {
+  background: rgba(239, 68, 68, 0.10);
+  color: var(--admin-danger);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+}
+
+.sidebar-logout:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.sidebar-version {
+  text-align: center;
+  color: var(--admin-muted);
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .admin-sidebar {
+    width: 220px;
+    min-width: 220px;
+    padding: 22px 13px;
+  }
+
+  .sidebar-brand h1 {
+    font-size: 21px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .admin-sidebar {
+    width: 76px;
+    min-width: 76px;
+    padding: 20px 9px;
+  }
+
+  .sidebar-brand {
+    margin-bottom: 30px;
+  }
+
+  .sidebar-brand h1,
+  .sidebar-brand h2,
+  .sidebar-section-label,
+  .sidebar-links a span,
+  .theme-toggle span,
+  .sidebar-logout span,
+  .sidebar-version {
+    display: none;
+  }
+
+  .sidebar-logo {
+    width: 43px;
+    height: 43px;
+    font-size: 18px;
+  }
+
+  .sidebar-links a {
+    justify-content: center;
+    padding: 14px 5px;
+  }
+
+  .sidebar-icon {
+    font-size: 19px;
+  }
+
+  .theme-toggle,
+  .sidebar-logout {
+    padding: 13px 5px;
+    font-size: 16px;
+  }
+}
